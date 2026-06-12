@@ -1,0 +1,34 @@
+name: RAG MCP Server
+description: Document search server using MCP protocol
+
+components:
+  loader:
+    type: file_loader
+    supported_formats:
+      - .txt
+      - .md
+      - .csv
+      - .json
+      - .yaml
+      - .pdf
+  embedding:
+    model: all-MiniLM-L6-v2
+    type: sentence-transformers
+  vector_store:
+    type: chromadb
+    persistent: true
+
+tools:
+  - name: search_docs
+    description: Search documents for relevant content
+    parameters:
+      - name: query
+        type: string
+        required: true
+      - name: top_k
+        type: integer
+        default: 5
+  - name: reindex
+    description: Re-index all documents
+  - name: list_sources
+    description: List indexed document sources

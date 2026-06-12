@@ -1,0 +1,21 @@
+{
+  "project": {
+    "name": "rag-mcp",
+    "version": "0.1.0",
+    "description": "MCP server for RAG-based document search",
+    "dependencies": {
+      "mcp": ">=1.0.0",
+      "chromadb": ">=0.5.0",
+      "sentence-transformers": ">=2.2.0",
+      "pypdf": ">=4.0.0",
+      "pyyaml": ">=6.0"
+    }
+  },
+  "features": [
+    "Document loading (txt, md, csv, json, yaml, pdf)",
+    "Text chunking with overlap",
+    "Local embeddings via sentence-transformers",
+    "Vector storage via ChromaDB",
+    "MCP protocol tools: search_docs, reindex, list_sources"
+  ]
+}

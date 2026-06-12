@@ -1,0 +1,25 @@
+[project]
+name = "rag-mcp"
+version = "0.1.0"
+description = "MCP server for RAG-based document search"
+requires-python = ">=3.10"
+dependencies = [
+    "mcp>=1.0.0",
+    "chromadb>=0.5.0",
+    "sentence-transformers>=2.2.0",
+    "pypdf>=4.0.0",
+    "pyyaml>=6.0",
+]
+
+[tool.uv]
+package = true
+
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[project.scripts]
+rag-mcp = "rag_mcp.server:main"
